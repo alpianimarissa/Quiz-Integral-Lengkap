@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bank Soal & Pembahasan Interaktif Integral (100 Soal)</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- KaTeX untuk Render Rumus Matematika -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .katex {
+      font-size: 1.05em;
+    }
+    .cat-btn.active {
+      background-color: #4f46e5;
+      color: #ffffff;
+      border-color: #4f46e5;
+      box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.25);
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header Sticky -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-xl shadow-sm shrink-0">
+          &int; dx
+        </div>
+        <div>
+          <h1 class="text-base sm:text-xl font-extrabold text-slate-900 tracking-tight">Bank Soal &amp; Pembahasan Integral (100 Soal)</h1>
+          <p class="text-xs sm:text-sm text-slate-500">5 Kategori Teknik Integral &bull; Masing-Masing 20 Soal + Penyelesaian Lengkap</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- Indikator Penyimpanan Lokal -->
+        <div id="local-save-badge" class="hidden sm:flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800 px-3.5 py-2 rounded-2xl text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>Tersimpan Otomatis</span>
+        </div>
+
+        <!-- Ringkasan Skor Global -->
+        <div class="flex items-center gap-3 bg-slate-50 border border-slate-200 px-4 py-2 rounded-2xl">
+          <div class="text-right">
+            <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Skor Total</div>
+            <div id="header-score-text" class="text-xs sm:text-sm font-bold text-indigo-700">0 / 100 Benar</div>
+          </div>
+          <div class="w-16 sm:w-20 bg-slate-200 h-2.5 rounded-full overflow-hidden">
+            <div id="header-progress-bar" class="bg-indigo-600 h-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Tombol Reset -->
+        <button type="button" onclick="openResetModal()" class="px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs sm:text-sm font-bold transition">
+          Reset Progres
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigasi Filter 5 Jenis Integral -->
+    <div class="bg-slate-50/95 border-t border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-2 overflow-x-auto">
+        <button type="button" onclick="selectCategory(0)" id="cat-btn-0" class="cat-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-white text-slate-700 whitespace-nowrap transition">
+          1. Integral Tak Tentu (20)
+        </button>
+        <button type="button" onclick="selectCategory(1)" id="cat-btn-1" class="cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-white text-slate-700 whitespace-nowrap transition">
+          2. Integral Tentu &amp; Luas (20)
+        </button>
+        <button type="button" onclick="selectCategory(2)" id="cat-btn-2" class="cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-white text-slate-700 whitespace-nowrap transition">
+          3. Teknik Substitusi (20)
+        </button>
+        <button type="button" onclick="selectCategory(3)" id="cat-btn-3" class="cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-white text-slate-700 whitespace-nowrap transition">
+          4. Teknik Parsial (20)
+        </button>
+        <button type="button" onclick="selectCategory(4)" id="cat-btn-4" class="cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-white text-slate-700 whitespace-nowrap transition">
+          5. Integral Trigonometri (20)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Kolom Kiri: Kartu Soal, Pilihan Ganda & Penyelesaian -->
+      <div class="lg:col-span-8 space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-xs space-y-6">
+
+          <!-- Header Kartu Soal -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="q-number-badge" class="px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-bold">
+                Soal 1 dari 20
+              </span>
+              <span id="q-cat-badge" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold">
+                1. Integral Tak Tentu
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="q-status-text" class="text-xs font-semibold text-slate-400">Belum dijawab</span>
+              <button type="button" onclick="toggleSolutionNow()" id="btn-peek-solution" class="px-3 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-bold transition">
+                Lihat Penyelesaian
+              </button>
+            </div>
+          </div>
+
+          <!-- Teks Soal -->
+          <div id="q-text" class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">
+            <!-- Diisi via JS -->
+          </div>
+
+          <!-- Opsi Pilihan Ganda -->
+          <div id="q-options" class="space-y-3">
+            <!-- Diisi via JS -->
+          </div>
+
+          <!-- Kotak Penyelesaian Lengkap -->
+          <div id="q-solution-box" class="hidden rounded-2xl border p-4 sm:p-5 space-y-2.5 transition-all">
+            <div class="flex items-center justify-between gap-2">
+              <div id="q-sol-title" class="text-sm sm:text-base font-extrabold"></div>
+              <span id="q-sol-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full"></span>
+            </div>
+            <div id="q-sol-body" class="text-xs sm:text-sm leading-relaxed space-y-1.5"></div>
+          </div>
+
+          <!-- Navigasi Sebelumnya / Selanjutnya -->
+          <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <button type="button" id="btn-prev" onclick="goPrev()" class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold disabled:opacity-40 disabled:pointer-events-none transition">
+              &larr; Soal Sebelumnya
+            </button>
+
+            <button type="button" onclick="openSummaryModal()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition">
+              Rekap Nilai Per Kategori
+            </button>
+
+            <button type="button" id="btn-next" onclick="goNext()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm disabled:opacity-40 disabled:pointer-events-none transition">
+              Soal Selanjutnya &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Navigasi 20 Nomor Per Kategori -->
+      <div class="lg:col-span-4 space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 id="nav-cat-title" class="text-sm sm:text-base font-extrabold text-slate-900">Navigasi Nomor (1 - 20)</h2>
+              <p id="nav-cat-sub" class="text-xs text-slate-500">Kategori: Integral Tak Tentu</p>
+            </div>
+            <span id="nav-cat-count" class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full shrink-0">
+              0 / 20
+            </span>
+          </div>
+
+          <!-- Legenda Status -->
+          <div class="grid grid-cols-2 gap-2 text-xs text-slate-600 pb-3 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded-md bg-emerald-500 inline-block"></span>
+              <span>Benar</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded-md bg-rose-500 inline-block"></span>
+              <span>Salah</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded-md bg-slate-100 border border-slate-300 inline-block"></span>
+              <span>Belum Diisi</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded-md bg-white ring-2 ring-indigo-600 inline-block"></span>
+              <span>Soal Aktif</span>
+            </div>
+          </div>
+
+          <!-- Grid 20 Nomor -->
+          <div id="nav-numbers-grid" class="grid grid-cols-5 gap-2">
+            <!-- Diisi via JS -->
+          </div>
+
+          <button type="button" onclick="openSummaryModal()" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-xs transition">
+            Lihat Statistik Semua Kategori (100 Soal)
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Modal Rekap Statistik 5 Kategori -->
+  <div id="summary-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-2xl w-full p-6 shadow-xl space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold mb-1">
+            Statistik Bank Soal Integral
+          </span>
+          <h3 class="text-xl font-extrabold text-slate-900">Rekap Skor Per Teknik Penyelesaian</h3>
+        </div>
+        <button type="button" onclick="closeSummaryModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg px-2">&times;</button>
+      </div>
+
+      <!-- Ringkasan Global -->
+      <div class="grid grid-cols-3 gap-3 text-center">
+        <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+          <div id="sum-total-correct" class="text-2xl font-extrabold text-emerald-700">0</div>
+          <div class="text-xs font-semibold text-emerald-800">Total Benar</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200">
+          <div id="sum-total-wrong" class="text-2xl font-extrabold text-rose-700">0</div>
+          <div class="text-xs font-semibold text-rose-800">Total Salah</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200">
+          <div id="sum-total-score" class="text-2xl font-extrabold text-indigo-700">0%</div>
+          <div class="text-xs font-semibold text-indigo-800">Akurasi Total</div>
+        </div>
+      </div>
+
+      <!-- Tabel Rincian 5 Kategori -->
+      <div class="overflow-x-auto rounded-xl border border-slate-200">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-slate-100 text-slate-700 uppercase text-xs">
+              <th class="p-3 border-b border-slate-200">Teknik Integral</th>
+              <th class="p-3 border-b border-slate-200 text-center">Terisi</th>
+              <th class="p-3 border-b border-slate-200 text-center">Benar</th>
+              <th class="p-3 border-b border-slate-200 text-center">Nilai</th>
+            </tr>
+          </thead>
+          <tbody id="summary-table-body" class="divide-y divide-slate-200">
+            <!-- Diisi via JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" onclick="closeSummaryModal()" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Reset -->
+  <div id="reset-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-xl space-y-4">
+      <h3 class="text-lg font-extrabold text-slate-900">Reset Seluruh Progres (100 Soal)?</h3>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        Semua jawaban yang sudah tersimpan pada seluruh kategori akan dihapus dan skor kembali ke 0.
+      </p>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition">
+          Batal
+        </button>
+        <button type="button" onclick="confirmReset()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold transition">
+          Ya, Reset Semua
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-500">
+      Bank Soal &amp; Pembahasan Interaktif Matematika SMA &bull; 100 Soal Kalkulus Integral
+    </div>
+  </footer>
+
+  <script>
+    const categories = [
+      { id: 0, name: "Integral Tak Tentu", short: "Tak Tentu" },
+      { id: 1, name: "Integral Tentu & Luas Daerah", short: "Integral Tentu & Luas" },
+      { id: 2, name: "Teknik Substitusi", short: "Teknik Substitusi" },
+      { id: 3, name: "Teknik Parsial", short: "Teknik Parsial" },
+      { id: 4, name: "Integral Trigonometri", short: "Integral Trigonometri" }
+    ];
+
+    /**
+     * BANK 100 SOAL INTEGRAL (5 Kategori x 20 Soal)
+     */
+    const questionBank = {
+      // =========================================================================
+      // KATEGORI 0: INTEGRAL TAK TENTU (20 SOAL)
+      // =========================================================================
+      0: [
+        {
+          question: "Tentukan hasil dari $\\int (9x^2 - 4x + 7) \\, dx$!",
+          options: ["$3x^3 - 4x^2 + 7x + C$", "$3x^3 - 2x^2 + 7x + C$", "$18x - 4 + C$", "$9x^3 - 2x^2 + 7x + C$"],
+          answer: 1,
+          solution: "Integralkan setiap suku: $\\frac{9}{3}x^3 - \\frac{4}{2}x^2 + 7x + C = 3x^3 - 2x^2 + 7x + C$ (Opsi B)."
+        },
+        {
+          question: "Hasil dari $\\int (4x^3 + 6x^2 - 2x + 1) \\, dx$ adalah...",
+          options: ["$x^4 + 3x^3 - x^2 + x + C$", "$12x^2 + 12x - 2 + C$", "$4x^4 + 2x^3 - x^2 + x + C$", "$x^4 + 2x^3 - x^2 + x + C$"],
+          answer: 3,
+          solution: "Integralkan tiap suku: $\\frac{4}{4}x^4 + \\frac{6}{3}x^3 - \\frac{2}{2}x^2 + x + C = x^4 + 2x^3 - x^2 + x + C$ (Opsi D)."
+        },
+        {
+          question: "Tentukan hasil dari $\\int 6\\sqrt{x} \\, dx$!",
+          options: ["$4x\\sqrt{x} + C$", "$3x\\sqrt{x} + C$", "$6x\\sqrt{x} + C$", "$\\frac{3}{\\sqrt{x}} + C$"],
+          answer: 0,
+          solution: "Ubah $\\sqrt{x} = x^{\\frac{1}{2}}$, lalu integralkan: $\\int 6x^{\\frac{1}{2}} \\, dx = \\frac{6}{\\frac{3}{2}}x^{\\frac{3}{2}} + C = 4x^{\\frac{3}{2}} + C = 4x\\sqrt{x} + C$ (Opsi A)."
+        },
+        {
+          question: "Hasil dari $\\int \\frac{8}{x^3} \\, dx$ adalah...",
+          options: ["$-\\frac{8}{x^2} + C$", "$\\frac{4}{x^2} + C$", "$-\\frac{4}{x^2} + C$", "$-\\frac{4}{x^4} + C$"],
+          answer: 2,
+          solution: "Ubah menjadi pangkat negatif: $\\int 8x^{-3} \\, dx = \\frac{8}{-2}x^{-2} + C = -4x^{-2} + C = -\\frac{4}{x^2} + C$ (Opsi C)."
+        },
+        {
+          question: "Tentukan hasil dari $\\int (2x - 3)(x + 4) \\, dx$!",
+          options: ["$\\frac{2}{3}x^3 - \\frac{5}{2}x^2 - 12x + C$", "$\\frac{2}{3}x^3 + \\frac{5}{2}x^2 - 12x + C$", "$2x^3 + 5x^2 - 12x + C$", "$\\frac{2}{3}x^3 + 5x^2 - 12x + C$"],
+          answer: 1,
+          solution: "Kalikan terlebih dahulu: $(2x - 3)(x + 4) = 2x^2 + 5x - 12$. Integralkan: $\\frac{2}{3}x^3 + \\frac{5}{2}x^2 - 12x + C$ (Opsi B)."
+        },
+        {
+          question: "Hasil dari $\\int (3x - 2)^2 \\, dx$ adalah...",
+          options: ["$3x^3 - 12x^2 + 4x + C$", "$9x^3 - 6x^2 + 4x + C$", "$3x^3 - 6x^2 - 4x + C$", "$3x^3 - 6x^2 + 4x + C$"],
+          answer: 3,
+          solution: "Jabarkan kuadrat: $(3x - 2)^2 = 9x^2 - 12x + 4$. Integralkan: $\\frac{9}{3}x^3 - \\frac{12}{2}x^2 + 4x + C = 3x^3 - 6x^2 + 4x + C$ (Opsi D)."
+        },
+        {
+          question: "Tentukan hasil dari $\\int \\frac{8x^4 - 4x^2 + 2x}{2x} \\, dx$!",
+          options: ["$x^4 - x^2 + x + C$", "$3x^3 - 2x + 1 + C$", "$x^4 - x^2 + C$", "$3x^4 - 2x^2 + x + C$"],
+          answer: 0,
+          solution: "Sederhanakan tiap suku dengan membagi $2x$: $\\int (4x^3 - 2x + 1)\\,dx = x^4 - x^2 + x + C$ (Opsi A)."
+        },
+        {
+          question: "Hasil dari $\\int \\left(5x^4 - \\frac{3}{x^2} + 2\\right) dx$ adalah...",
+          options: ["$x^5 - \\frac{3}{x} + 2x + C$", "$x^5 + \\frac{3}{x} + 2x + C$", "$20x^3 + \\frac{6}{x^3} + C$", "$x^5 + \\frac{3}{x^3} + 2x + C$"],
+          answer: 1,
+          solution: "Ubah $-\\frac{3}{x^2} = -3x^{-2}$. Integralkan: $x^5 - \\frac{3}{-1}x^{-1} + 2x + C = x^5 + \\frac{3}{x} + 2x + C$ (Opsi B)."
+        },
+        {
+          question: "Tentukan hasil dari $\\int 10x\\sqrt{x} \\, dx$!",
+          options: ["$5x^2\\sqrt{x} + C$", "$2x^2\\sqrt{x} + C$", "$4x^2\\sqrt{x} + C$", "$\\frac{10}{3}x^2\\sqrt{x} + C$"],
+          answer: 2,
+          solution: "Gabungkan pangkat: $10x^1 \\cdot x^{\\frac{1}{2}} = 10x^{\\frac{3}{2}}$. Integralkan: $\\frac{10}{\\frac{5}{2}}x^{\\frac{5}{2}} + C = 4x^2\\sqrt{x} + C$ (Opsi C)."
+        },
+        {
+          question: "Hasil dari $\\int \\frac{x^2 - 9}{x + 3} \\, dx$ untuk $x \\ne -3$ adalah...",
+          options: ["$\\frac{1}{2}x^2 + 3x + C$", "$x^2 - 3x + C$", "$\\frac{1}{2}x^2 - 9x + C$", "$\\frac{1}{2}x^2 - 3x + C$"],
+          answer: 3,
+          solution: "Faktorkan pembilang: $\\frac{(x - 3)(x + 3)}{x + 3} = x - 3$. Integralkan: $\\int (x - 3)\\,dx = \\frac{1}{2}x^2 - 3x + C$ (Opsi D)."
+        },
+        {
+          question: "Diketahui $F'(x) = 6x^2 - 2x + 4$ dan $F(1) = 8$. Tentukan rumus fungsi $F(x)$!",
+          options: ["$F(x) = 2x^3 - x^2 + 4x + 3$", "$F(x) = 2x^3 - x^2 + 4x + 5$", "$F(x) = 2x^3 - x^2 + 4x + 1$", "$F(x) = 3x^3 - x^2 + 4x + 2$"],
+          answer: 0,
+          solution: "$F(x) = \\int (6x^2 - 2x + 4)\\,dx = 2x^3 - x^2 + 4x + C$. Substitusi $F(1) = 8$: $2(1) - 1 + 4 + C = 8 \\implies 5 + C = 8 \\implies C = 3$ (Opsi A)."
+        },
+        {
+          question: "Gradien garis singgung kurva di setiap titik $(x, y)$ dinyatakan oleh $\\frac{dy}{dx} = 4x - 5$. Jika kurva melalui titik $(2, 3)$, persamaan kurva tersebut adalah...",
+          options: ["$y = 2x^2 - 5x - 5$", "$y = 2x^2 - 5x + 5$", "$y = 4x^2 - 5x - 3$", "$y = 2x^2 - 5x + 3$"],
+          answer: 1,
+          solution: "$y = \\int (4x - 5)\\,dx = 2x^2 - 5x + C$. Melalui $(2, 3)$: $3 = 2(4) - 5(2) + C \\implies 3 = -2 + C \\implies C = 5$. Jadi $y = 2x^2 - 5x + 5$ (Opsi B)."
+        },
+        {
+          question: "Tentukan hasil dari $\\int \\sqrt[3]{x^2} \\, dx$!",
+          options: ["$\\frac{5}{3}x\\sqrt[3]{x^2} + C$", "$\\frac{3}{5}\\sqrt[3]{x} + C$", "$\\frac{3}{5}x\\sqrt[3]{x^2} + C$", "$\\frac{2}{3}x\\sqrt[3]{x^2} + C$"],
+          answer: 2,
+          solution: "Ubah ke pangkat pecahan: $\\int x^{\\frac{2}{3}} \\, dx = \\frac{1}{\\frac{2}{3} + 1}x^{\\frac{5}{3}} + C = \\frac{3}{5}x^{\\frac{5}{3}} + C = \\frac{3}{5}x\\sqrt[3]{x^2} + C$ (Opsi C)."
+        },
+        {
+          question: "Hasil dari $\\int \\frac{4}{\\sqrt{x}} \\, dx$ adalah...",
+          options: ["$4\\sqrt{x} + C$", "$2\\sqrt{x} + C$", "$-8\\sqrt{x} + C$", "$8\\sqrt{x} + C$"],
+          answer: 3,
+          solution: "$\\int 4x^{-\\frac{1}{2}} \\, dx = \\frac{4}{\\frac{1}{2}}x^{\\frac{1}{2}} + C = 8\\sqrt{x} + C$ (Opsi D)."
+        },
+        {
+          question: "Tentukan hasil dari $\\int \\left(\\sqrt{x} + \\frac{1}{\\sqrt{x}}\\right)^2 dx$!",
+          options: ["$\\frac{1}{2}x^2 + 2x + \\ln|x| + C$", "$\\frac{1}{2}x^2 + 2x + C$", "$\\frac{1}{2}x^2 + x + \\ln|x| + C$", "$x^2 + 2x + \\ln|x| + C$"],
+          answer: 0,
+          solution: "Jabarkan kuadrat: $(\\sqrt{x})^2 + 2(\\sqrt{x})(\\frac{1}{\\sqrt{x}}) + (\\frac{1}{\\sqrt{x}})^2 = x + 2 + \\frac{1}{x}$. Integralkan: $\\frac{1}{2}x^2 + 2x + \\ln|x| + C$ (Opsi A)."
+        },
+        {
+          question: "Hasil dari $\\int (x + 1)(x^2 - x + 1) \\, dx$ adalah...",
+          options: ["$\\frac{1}{4}x^4 - x + C$", "$\\frac{1}{4}x^4 + x + C$", "$\\frac{1}{3}x^3 + x + C$", "$x^4 + x + C$"],
+          answer: 1,
+          solution: "Ingat identitas aljabar $(x + 1)(x^2 - x + 1) = x^3 + 1$. Integralkan: $\\int (x^3 + 1)\\,dx = \\frac{1}{4}x^4 + x + C$ (Opsi B)."
+        },
+        {
+          question: "Tentukan hasil dari $\\int \\frac{x^3 + 4x^2 - 5}{x^2} \\, dx$!",
+          options: ["$\\frac{1}{2}x^2 + 4x - \\frac{5}{x} + C$", "$\\frac{1}{2}x^2 + 4x + 5\\ln|x| + C$", "$\\frac{1}{2}x^2 + 4x + \\frac{5}{x} + C$", "$x^2 + 4x + \\frac{5}{x} + C$"],
+          answer: 2,
+          solution: "Pisahkan tiap suku: $\\int (x + 4 - 5x^{-2})\\,dx = \\frac{1}{2}x^2 + 4x - \\frac{5}{-1}x^{-1} + C = \\frac{1}{2}x^2 + 4x + \\frac{5}{x} + C$ (Opsi C)."
+        },
+        {
+          question: "Jika $f''(x) = 12x - 6$, $f'(1) = 4$, dan $f(0) = 2$, tentukan fungsi $f(x)$!",
+          options: ["$f(x) = 2x^3 - 3x^2 + 2x + 2$", "$f(x) = 6x^3 - 3x^2 + 4x + 2$", "$f(x) = 2x^3 - 3x^2 + 4x - 2$", "$f(x) = 2x^3 - 3x^2 + 4x + 2$"],
+          answer: 3,
+          solution: "Integralkan pertama: $f'(x) = 6x^2 - 6x + C_1$. Dari $f'(1) = 4 \\implies C_1 = 4$. Integralkan kedua: $f(x) = 2x^3 - 3x^2 + 4x + C_2$. Dari $f(0) = 2 \\implies C_2 = 2$ (Opsi D)."
+        },
+        {
+          question: "Tentukan hasil dari $\\int (3x^2 - 1)(2x + 3) \\, dx$!",
+          options: ["$\\frac{3}{2}x^4 + 3x^3 - x^2 - 3x + C$", "$\\frac{3}{2}x^4 - 3x^3 - x^2 - 3x + C$", "$\\frac{3}{2}x^4 + 3x^3 - x^2 + 3x + C$", "$6x^4 + 9x^3 - 2x^2 - 3x + C$"],
+          answer: 0,
+          solution: "Kalikan: $(3x^2 - 1)(2x + 3) = 6x^3 + 9x^2 - 2x - 3$. Integralkan: $\\frac{6}{4}x^4 + \\frac{9}{3}x^3 - \\frac{2}{2}x^2 - 3x + C = \\frac{3}{2}x^4 + 3x^3 - x^2 - 3x + C$ (Opsi A)."
+        },
+        {
+          question: "Kecepatan sebuah partikel bergerak lurus dinyatakan oleh $v(t) = 6t^2 - 4t + 3$ (dalam m/s). Jika pada saat $t = 0$ posisi partikel berada di $s(0) = 5\\text{ meter}$, tentukan rumus posisi $s(t)$!",
+          options: ["$s(t) = 2t^3 - 2t^2 + 3t$", "$s(t) = 2t^3 - 2t^2 + 3t + 5$", "$s(t) = 3t^3 - 2t^2 + 3t + 5$", "$s(t) = 2t^3 + 2t^2 + 3t + 5$"],
+          answer: 1,
+          solution: "$s(t) = \\int (6t^2 - 4t + 3)\\,dt = 2t^3 - 2t^2 + 3t + C$. Karena $s(0) = 5$, maka $C = 5$, sehingga $s(t) = 2t^3 - 2t^2 + 3t + 5$ (Opsi B)."
+        }
+      ],
+
+      // =========================================================================
+      // KATEGORI 1: INTEGRAL TENTU & LUAS DAERAH (20 SOAL)
+      // =========================================================================
+      1: [
+        {
+          question: "Hitunglah nilai dari $\\int_{1}^{3} (4x + 2) \\, dx$!",
+          options: ["$18$", "$22$", "$20$", "$16$"],
+          answer: 2,
+          solution: "$\\Big[2x^2 + 2x\\Big]_{1}^{3} = (2(9) + 6) - (2(1) + 2) = 24 - 4 = 20$ (Opsi C)."
+        },
+        {
+          question: "Nilai dari $\\int_{0}^{2} (3x^2 + 2x - 1) \\, dx$ adalah...",
+          options: ["$8$", "$12$", "$14$", "$10$"],
+          answer: 3,
+          solution: "$\\Big[x^3 + x^2 - x\\Big]_{0}^{2} = (8 + 4 - 2) - 0 = 10$ (Opsi D)."
+        },
+        {
+          question: "Hitunglah nilai dari $\\int_{-1}^{2} (6x^2 - 4x) \\, dx$!",
+          options: ["$12$", "$10$", "$14$", "$16$"],
+          answer: 0,
+          solution: "$\\Big[2x^3 - 2x^2\\Big]_{-1}^{2} = (2(8) - 2(4)) - (2(-1) - 2(1)) = (16 - 8) - (-2 - 2) = 8 - (-4) = 12$ (Opsi A)."
+        },
+        {
+          question: "Nilai dari $\\int_{1}^{4} 3\\sqrt{x} \\, dx$ adalah...",
+          options: ["$12$", "$14$", "$16$", "$18$"],
+          answer: 1,
+          solution: "$\\Big[2x\\sqrt{x}\\Big]_{1}^{4} = 2(4)(2) - 2(1)(1) = 16 - 2 = 14$ (Opsi B)."
+        },
+        {
+          question: "Hitunglah nilai dari $\\int_{1}^{2} \\frac{6}{x^2} \\, dx$!",
+          options: ["$6$", "$2$", "$3$", "$4$"],
+          answer: 2,
+          solution: "$\\Big[-\\frac{6}{x}\\Big]_{1}^{2} = \\left(-\\frac{6}{2}\\right) - \\left(-\\frac{6}{1}\\right) = -3 + 6 = 3$ (Opsi C)."
+        },
+        {
+          question: "Diketahui $\\int_{1}^{p} (2x + 3) \\, dx = 14$ dengan $p > 1$. Nilai $p$ yang memenuhi adalah...",
+          options: ["$2$", "$4$", "$5$", "$3$"],
+          answer: 3,
+          solution: "$\\Big[x^2 + 3x\\Big]_{1}^{p} = (p^2 + 3p) - (1 + 3) = 14 \\implies p^2 + 3p - 18 = 0 \\implies (p + 6)(p - 3) = 0$. Karena $p > 1$, maka $p = 3$ (Opsi D)."
+        },
+        {
+          question: "Diketahui $\\int_{a}^{4} (2x - 2) \\, dx = 8$ dengan $0 < a < 4$. Nilai $a$ yang memenuhi adalah...",
+          options: ["$2$", "$1$", "$3$", "$0$"],
+          answer: 0,
+          solution: "$\\Big[x^2 - 2x\\Big]_{a}^{4} = (16 - 8) - (a^2 - 2a) = 8 \\implies 8 - a^2 + 2a = 8 \\implies a(2 - a) = 0$. Untuk $0 < a < 4$, diperoleh $a = 2$ (Opsi A)."
+        },
+        {
+          question: "Jika $\\int_{1}^{3} f(x) \\, dx = 7$ dan $\\int_{3}^{5} f(x) \\, dx = 11$, maka nilai dari $\\int_{1}^{5} 2f(x) \\, dx$ adalah...",
+          options: ["$18$", "$36$", "$29$", "$32$"],
+          answer: 1,
+          solution: "$\\int_{1}^{5} f(x)\\,dx = 7 + 11 = 18$, sehingga $\\int_{1}^{5} 2f(x)\\,dx = 2(18) = 36$ (Opsi B)."
+        },
+        {
+          question: "Diketahui $\\int_{0}^{3} f(x) \\, dx = 9$ dan $\\int_{0}^{3} g(x) \\, dx = 4$. Nilai dari $\\int_{0}^{3} [2f(x) - 3g(x) + 2] \\, dx$ adalah...",
+          options: ["$6$", "$10$", "$12$", "$8$"],
+          answer: 2,
+          solution: "$2(9) - 3(4) + [2x]_0^3 = 18 - 12 + 6 = 12$ (Opsi C)."
+        },
+        {
+          question: "Hitunglah nilai dari $\\int_{-2}^{2} (x^5 - 4x^3 + 3x^2 + 1) \\, dx$!",
+          options: ["$16$", "$12$", "$24$", "$20$"],
+          answer: 3,
+          solution: "Suku ganjil bernilai $0$ pada batas simetris $[-2, 2]$. Tersisa $2\\int_{0}^{2} (3x^2 + 1)\\,dx = 2[x^3 + x]_0^2 = 2(8 + 2) = 20$ (Opsi D)."
+        },
+        {
+          question: "Luas daerah yang dibatasi oleh kurva $y = x^2 + 2$, sumbu-$X$, garis $x = 0$, dan garis $x = 3$ adalah...",
+          options: ["$15$ satuan luas", "$12$ satuan luas", "$18$ satuan luas", "$21$ satuan luas"],
+          answer: 0,
+          solution: "$L = \\int_{0}^{3} (x^2 + 2)\\,dx = \\Big[\\frac{1}{3}x^3 + 2x\\Big]_{0}^{3} = (9 + 6) - 0 = 15$ satuan luas (Opsi A)."
+        },
+        {
+          question: "Luas daerah yang dibatasi oleh kurva $y = 4 - x^2$ dan sumbu-$X$ adalah...",
+          options: ["$\\frac{16}{3}$ satuan luas", "$\\frac{32}{3}$ satuan luas", "$\\frac{20}{3}$ satuan luas", "$8$ satuan luas"],
+          answer: 1,
+          solution: "Titik potong sumbu-$X$ di $x = -2$ dan $x = 2$. $L = \\int_{-2}^{2} (4 - x^2)\\,dx = \\Big[4x - \\frac{1}{3}x^3\\Big]_{-2}^{2} = \\frac{32}{3}$ satuan luas (Opsi B)."
+        },
+        {
+          question: "Luas daerah tertutup yang dibatasi oleh kurva $y = x^2 - 4x + 3$ dan sumbu-$X$ adalah...",
+          options: ["$\\frac{2}{3}$ satuan luas", "$2$ satuan luas", "$\\frac{4}{3}$ satuan luas", "$\\frac{8}{3}$ satuan luas"],
+          answer: 2,
+          solution: "Titik potong sumbu-$X$ di $x = 1$ dan $x = 3$. $L = -\\int_{1}^{3} (x^2 - 4x + 3)\\,dx = -\\Big[\\frac{1}{3}x^3 - 2x^2 + 3x\\Big]_{1}^{3} = \\frac{4}{3}$ satuan luas (Opsi C)."
+        },
+        {
+          question: "Luas daerah yang dibatasi oleh kurva $y = x^2$ dan garis $y = 2x$ adalah...",
+          options: ["$\\frac{2}{3}$ satuan luas", "$\\frac{8}{3}$ satuan luas", "$4$ satuan luas", "$\\frac{4}{3}$ satuan luas"],
+          answer: 3,
+          solution: "Titik potong di $x = 0$ dan $x = 2$. $L = \\int_{0}^{2} (2x - x^2)\\,dx = \\Big[x^2 - \\frac{1}{3}x^3\\Big]_{0}^{2} = 4 - \\frac{8}{3} = \\frac{4}{3}$ satuan luas (Opsi D)."
+        },
+        {
+          question: "Luas daerah yang dibatasi oleh dua kurva $y = x^2$ dan $y = 8 - x^2$ adalah...",
+          options: ["$\\frac{64}{3}$ satuan luas", "$\\frac{32}{3}$ satuan luas", "$16$ satuan luas", "$32$ satuan luas"],
+          answer: 0,
+          solution: "Titik potong di $x = \\pm 2$. $L = \\int_{-2}^{2} (8 - 2x^2)\\,dx = \\Big[8x - \\frac{2}{3}x^3\\Big]_{-2}^{2} = \\frac{64}{3}$ satuan luas (Opsi A)."
+        },
+        {
+          question: "Luas daerah pada kuadran I yang dibatasi oleh kurva $y = x^2$, garis $y = 4$, dan sumbu-$Y$ adalah...",
+          options: ["$\\frac{8}{3}$ satuan luas", "$\\frac{16}{3}$ satuan luas", "$4$ satuan luas", "$8$ satuan luas"],
+          answer: 1,
+          solution: "Perpotongan di kuadran I pada $x = 2$. $L = \\int_{0}^{2} (4 - x^2)\\,dx = \\Big[4x - \\frac{1}{3}x^3\\Big]_{0}^{2} = 8 - \\frac{8}{3} = \\frac{16}{3}$ satuan luas (Opsi B)."
+        },
+        {
+          question: "Luas daerah yang dibatasi oleh kurva $y = x^2 - 1$, sumbu-$X$, garis $x = 0$, dan garis $x = 2$ adalah...",
+          options: ["$\\frac{2}{3}$ satuan luas", "$\\frac{4}{3}$ satuan luas", "$2$ satuan luas", "$\\frac{8}{3}$ satuan luas"],
+          answer: 2,
+          solution: "Pada $[0, 1]$ di bawah sumbu-$X$ ($L_1 = \\frac{2}{3}$), pada $[1, 2]$ di atas sumbu-$X$ ($L_2 = \\frac{4}{3}$). Total $L = 2$ satuan luas (Opsi C)."
+        },
+        {
+          question: "Hitunglah nilai dari $\\int_{0}^{1} (2x + 1)^2 \\, dx$!",
+          options: ["$\\frac{13}{2}$", "$\\frac{26}{3}$", "$4$", "$\\frac{13}{3}$"],
+          answer: 3,
+          solution: "$\\int_{0}^{1} (4x^2 + 4x + 1)\\,dx = \\Big[\\frac{4}{3}x^3 + 2x^2 + x\\Big]_{0}^{1} = \\frac{4}{3} + 2 + 1 = \\frac{13}{3}$ (Opsi D)."
+        },
+        {
+          question: "Luas daerah yang dibatasi oleh parabola $y = x^2 - 2x$ dan garis $y = x$ adalah...",
+          options: ["$\\frac{9}{2}$ satuan luas", "$\\frac{7}{2}$ satuan luas", "$3$ satuan luas", "$6$ satuan luas"],
+          answer: 0,
+          solution: "Titik potong di $x = 0$ dan $x = 3$. $L = \\int_{0}^{3} (3x - x^2)\\,dx = \\Big[\\frac{3}{2}x^2 - \\frac{1}{3}x^3\\Big]_{0}^{3} = \\frac{27}{2} - 9 = \\frac{9}{2}$ satuan luas (Opsi A)."
+        },
+        {
+          question: "Sebuah benda bergerak dengan percepatan $a(t) = 6t + 2\\text{ m/s}^2$. Jika kecepatan awal pada $t = 0$ adalah $v(0) = 3\\text{ m/s}$, berapakah jarak tempuh benda dari $t = 0$ sampai $t = 2$ detik?",
+          options: ["$14\\text{ meter}$", "$18\\text{ meter}$", "$16\\text{ meter}$", "$20\\text{ meter}$"],
+          answer: 1,
+          solution: "$v(t) = 3t^2 + 2t + 3$. Jarak tempuh $s = \\int_{0}^{2} (3t^2 + 2t + 3)\\,dt = \\Big[t^3 + t^2 + 3t\\Big]_{0}^{2} = 8 + 4 + 6 = 18\\text{ meter}$ (Opsi B)."
+        }
+      ],
+
+      // =========================================================================
+      // KATEGORI 2: TEKNIK SUBSTITUSI (20 SOAL)
+      // =========================================================================
+      2: [
+        {
+          question: "Tentukan hasil dari $\\int (4x - 1)^5 \\, dx$!",
+          options: ["$\\frac{1}{6}(4x - 1)^6 + C$", "$\\frac{2}{3}(4x - 1)^6 + C$", "$\\frac{1}{24}(4x - 1)^6 + C$", "$\\frac{1}{20}(4x - 1)^6 + C$"],
+          answer: 2,
+          solution: "$\\int (4x - 1)^5\\,dx = \\frac{1}{4(5 + 1)}(4x - 1)^6 + C = \\frac{1}{24}(4x - 1)^6 + C$ (Opsi C)."
+        },
+        {
+          question: "Hasil dari $\\int 6x(x^2 - 3)^4 \\, dx$ adalah...",
+          options: ["$\\frac{6}{5}(x^2 - 3)^5 + C$", "$\\frac{1}{5}(x^2 - 3)^5 + C$", "$3(x^2 - 3)^5 + C$", "$\\frac{3}{5}(x^2 - 3)^5 + C$"],
+          answer: 3,
+          solution: "Misal $u = x^2 - 3 \\implies du = 2x\\,dx$. Maka $\\int 3u^4\\,du = \\frac{3}{5}u^5 + C = \\frac{3}{5}(x^2 - 3)^5 + C$ (Opsi D)."
+        },
+        {
+          question: "Tentukan hasil dari $\\int 9x^2(x^3 + 2)^3 \\, dx$!",
+          options: ["$\\frac{3}{4}(x^3 + 2)^4 + C$", "$\\frac{9}{4}(x^3 + 2)^4 + C$", "$\\frac{1}{4}(x^3 + 2)^4 + C$", "$3(x^3 + 2)^4 + C$"],
+          answer: 0,
+          solution: "Misal $u = x^3 + 2 \\implies du = 3x^2\\,dx$. Maka $\\int 3u^3\\,du = \\frac{3}{4}u^4 + C = \\frac{3}{4}(x^3 + 2)^4 + C$ (Opsi A)."
+        },
+        {
+          question: "Hasil dari $\\int 4x\\sqrt{x^2 + 5} \\, dx$ adalah...",
+          options: ["$2(x^2 + 5)\\sqrt{x^2 + 5} + C$", "$\\frac{4}{3}(x^2 + 5)\\sqrt{x^2 + 5} + C$", "$\\frac{2}{3}(x^2 + 5)\\sqrt{x^2 + 5} + C$", "$\\frac{4}{5}(x^2 + 5)\\sqrt{x^2 + 5} + C$"],
+          answer: 1,
+          solution: "Misal $u = x^2 + 5 \\implies du = 2x\\,dx$. Maka $\\int 2u^{\\frac{1}{2}}\\,du = \\frac{4}{3}(x^2 + 5)\\sqrt{x^2 + 5} + C$ (Opsi B)."
+        },
+        {
+          question: "Tentukan hasil dari $\\int \\frac{6x}{\\sqrt{x^2 + 9}} \\, dx$!",
+          options: ["$3\\sqrt{x^2 + 9} + C$", "$12\\sqrt{x^2 + 9} + C$", "$6\\sqrt{x^2 + 9} + C$", "$\\frac{3}{2}\\sqrt{x^2 + 9} + C$"],
+          answer: 2,
+          solution: "Misal $u = x^2 + 9 \\implies du = 2x\\,dx$. Maka $\\int 3u^{-\\frac{1}{2}}\\,du = 6\\sqrt{x^2 + 9} + C$ (Opsi C)."
+        },
+        {
+          question: "Hasil dari $\\int (4x + 2)(x^2 + x - 4)^3 \\, dx$ adalah...",
+          options: ["$\\frac{1}{4}(x^2 + x - 4)^4 + C$", "$2(x^2 + x - 4)^4 + C$", "$\\frac{1}{8}(x^2 + x - 4)^4 + C$", "$\\frac{1}{2}(x^2 + x - 4)^4 + C$"],
+          answer: 3,
+          solution: "Misal $u = x^2 + x - 4 \\implies du = (2x + 1)\\,dx$. $(4x + 2)\\,dx = 2\\,du$, maka $\\int 2u^3\\,du = \\frac{1}{2}(x^2 + x - 4)^4 + C$ (Opsi D)."
+        },
+        {
+          question: "Tentukan hasil dari $\\int \\frac{12}{(2x - 3)^4} \\, dx$!",
+          options: ["$-\\frac{2}{(2x - 3)^3} + C$", "$-\\frac{4}{(2x - 3)^3} + C$", "$\\frac{2}{(2x - 3)^3} + C$", "$-\\frac{6}{(2x - 3)^3} + C$"],
+          answer: 0,
+          solution: "Misal $u = 2x - 3 \\implies du = 2\\,dx$. $\\int 6u^{-4}\\,du = \\frac{6}{-3}u^{-3} + C = -\\frac{2}{(2x - 3)^3} + C$ (Opsi A)."
+        },
+        {
+          question: "Hasil dari $\\int \\sqrt{3x + 4} \\, dx$ adalah...",
+          options: ["$\\frac{2}{3}(3x + 4)\\sqrt{3x + 4} + C$", "$\\frac{2}{9}(3x + 4)\\sqrt{3x + 4} + C$", "$\\frac{1}{2}(3x + 4)\\sqrt{3x + 4} + C$", "$\\frac{3}{2}(3x + 4)\\sqrt{3x + 4} + C$"],
+          answer: 1,
+          solution: "$\\int (3x + 4)^{\\frac{1}{2}}\\,dx = \\frac{1}{3 \\cdot \\frac{3}{2}}(3x + 4)^{\\frac{3}{2}} + C = \\frac{2}{9}(3x + 4)\\sqrt{3x + 4} + C$ (Opsi B)."
+        },
+        {
+          question: "Tentukan hasil dari $\\int \\frac{3x^2 - 1}{x^3 - x + 7} \\, dx$!",
+          options: ["$3\\ln|x^3 - x + 7| + C$", "$\\frac{1}{2}\\ln|x^3 - x + 7| + C$", "$\\ln|x^3 - x + 7| + C$", "$-\\frac{1}{(x^3 - x + 7)^2} + C$"],
+          answer: 2,
+          solution: "Misal $u = x^3 - x + 7 \\implies du = (3x^2 - 1)\\,dx$. Hasilnya $\\int \\frac{1}{u}\\,du = \\ln|x^3 - x + 7| + C$ (Opsi C)."
+        },
+        {
+          question: "Hasil dari $\\int 10x(3 - x^2)^4 \\, dx$ adalah...",
+          options: ["$(3 - x^2)^5 + C$", "$-2(3 - x^2)^5 + C$", "$-\\frac{1}{5}(3 - x^2)^5 + C$", "$-(3 - x^2)^5 + C$"],
+          answer: 3,
+          solution: "Misal $u = 3 - x^2 \\implies du = -2x\\,dx \\implies 10x\\,dx = -5\\,du$. $\\int -5u^4\\,du = -(3 - x^2)^5 + C$ (Opsi D)."
+        },
+        {
+          question: "Hitunglah nilai dari $\\int_{0}^{2} 9x^2(x^3 + 1)^2 \\, dx$!",
+          options: ["$728$", "$242$", "$243$", "$81$"],
+          answer: 0,
+          solution: "Misal $u = x^3 + 1 \\implies du = 3x^2\\,dx$. Batas baru: $u(0) = 1$, $u(2) = 9$. $\\int_{1}^{9} 3u^2\\,du = \\Big[u^3\\Big]_{1}^{9} = 729 - 1 = 728$ (Opsi A)."
+        },
+        {
+          question: "Hitunglah nilai dari $\\int_{1}^{2} (2x - 1)^3 \\, dx$!",
+          options: ["$20$", "$10$", "$40$", "$16$"],
+          answer: 1,
+          solution: "$\\Big[\\frac{1}{8}(2x - 1)^4\\Big]_{1}^{2} = \\frac{1}{8}(81 - 1) = 10$ (Opsi B)."
+        },
+        {
+          question: "Hitunglah nilai dari $\\int_{0}^{4} \\frac{x}{\\sqrt{x^2 + 9}} \\, dx$!",
+          options: ["$4$", "$3$", "$2$", "$5$"],
+          answer: 2,
+          solution: "Misal $u = x^2 + 9 \\implies du = 2x\\,dx$. Batas: $u(0) = 9$ ke $u(4) = 25$. $\\int_{9}^{25} \\frac{1}{2}u^{-\\frac{1}{2}}\\,du = \\Big[\\sqrt{u}\\Big]_{9}^{25} = 5 - 3 = 2$ (Opsi C)."
+        },
+        {
+          question: "Tentukan hasil dari $\\int x\\sqrt{x + 2} \\, dx$ (substitusi aljabar)!",
+          options: ["$\\frac{2}{5}(x + 2)^{\\frac{5}{2}} + \\frac{4}{3}(x + 2)^{\\frac{3}{2}} + C$", "$\\frac{1}{5}(x + 2)^{\\frac{5}{2}} - \\frac{2}{3}(x + 2)^{\\frac{3}{2}} + C$", "$\\frac{2}{3}(x + 2)^{\\frac{3}{2}} - 2(x + 2)^{\\frac{1}{2}} + C$", "$\\frac{2}{5}(x + 2)^{\\frac{5}{2}} - \\frac{4}{3}(x + 2)^{\\frac{3}{2}} + C$"],
+          answer: 3,
+          solution: "Misal $u = x + 2 \\implies x = u - 2$. $\\int (u - 2)u^{\\frac{1}{2}}\\,du = \\frac{2}{5}(x + 2)^{\\frac{5}{2}} - \\frac{4}{3}(x + 2)^{\\frac{3}{2}} + C$ (Opsi D)."
+        },
+        {
+          question: "Hasil dari $\\int \\frac{x + 3}{(x + 1)^3} \\, dx$ adalah...",
+          options: ["$-\\frac{1}{x + 1} - \\frac{1}{(x + 1)^2} + C$", "$-\\frac{1}{x + 1} + \\frac{1}{(x + 1)^2} + C$", "$-\\frac{1}{x + 1} - \\frac{2}{(x + 1)^2} + C$", "$\\frac{1}{x + 1} - \\frac{1}{(x + 1)^2} + C$"],
+          answer: 0,
+          solution: "Misal $u = x + 1 \\implies x + 3 = u + 2$. $\\int (u^{-2} + 2u^{-3})\\,du = -u^{-1} - u^{-2} + C = -\\frac{1}{x + 1} - \\frac{1}{(x + 1)^2} + C$ (Opsi A)."
+        },
+        {
+          question: "Tentukan hasil dari $\\int 6x^2 e^{x^3} \\, dx$!",
+          options: ["$6e^{x^3} + C$", "$2e^{x^3} + C$", "$3e^{x^3} + C$", "$\\frac{1}{3}e^{x^3} + C$"],
+          answer: 1,
+          solution: "Misal $u = x^3 \\implies du = 3x^2\\,dx$. $\\int 2e^u\\,du = 2e^{x^3} + C$ (Opsi B)."
+        },
+        {
+          question: "Hasil dari $\\int \\frac{8x + 4}{x^2 + x + 5} \\, dx$ adalah...",
+          options: ["$2\\ln|x^2 + x + 5| + C$", "$8\\ln|x^2 + x + 5| + C$", "$4\\ln|x^2 + x + 5| + C$", "$\\frac{1}{4}\\ln|x^2 + x + 5| + C$"],
+          answer: 2,
+          solution: "Misal $u = x^2 + x + 5 \\implies du = (2x + 1)\\,dx$. Pembilang $= 4\\,du$, sehingga $\\int \\frac{4}{u}\\,du = 4\\ln|x^2 + x + 5| + C$ (Opsi C)."
+        },
+        {
+          question: "Tentukan hasil dari $\\int \\frac{3}{\\sqrt{5 - 3x}} \\, dx$!",
+          options: ["$2\\sqrt{5 - 3x} + C$", "$-6\\sqrt{5 - 3x} + C$", "$-\\frac{1}{2}\\sqrt{5 - 3x} + C$", "$-2\\sqrt{5 - 3x} + C$"],
+          answer: 3,
+          solution: "Misal $u = 5 - 3x \\implies du = -3\\,dx \\implies 3\\,dx = -du$. $\\int -u^{-\\frac{1}{2}}\\,du = -2\\sqrt{5 - 3x} + C$ (Opsi D)."
+        },
+        {
+          question: "Hitunglah nilai dari $\\int_{1}^{3} \\frac{2x - 2}{(x^2 - 2x + 2)^2} \\, dx$!",
+          options: ["$\\frac{4}{5}$", "$\\frac{1}{5}$", "$\\frac{2}{5}$", "$1$"],
+          answer: 0,
+          solution: "Misal $u = x^2 - 2x + 2 \\implies du = (2x - 2)\\,dx$. Batas: $u(1) = 1$ ke $u(3) = 5$. $\\Big[-\\frac{1}{u}\\Big]_{1}^{5} = -\\frac{1}{5} + 1 = \\frac{4}{5}$ (Opsi A)."
+        },
+        {
+          question: "Hasil dari $\\int \\frac{(\\ln x)^3}{x} \\, dx$ adalah...",
+          options: ["$(\\ln x)^4 + C$", "$\\frac{1}{4}(\\ln x)^4 + C$", "$\\frac{1}{3}(\\ln x)^3 + C$", "$3(\\ln x)^2 + C$"],
+          answer: 1,
+          solution: "Misal $u = \\ln x \\implies du = \\frac{1}{x}\\,dx$. $\\int u^3\\,du = \\frac{1}{4}(\\ln x)^4 + C$ (Opsi B)."
+        }
+      ],
+
+      // =========================================================================
+      // KATEGORI 3: TEKNIK PARSIAL (20 SOAL)
+      // =========================================================================
+      3: [
+        {
+          question: "Tentukan hasil dari $\\int x(x + 2)^4 \\, dx$!",
+          options: ["$\\frac{1}{5}x(x + 2)^5 + \\frac{1}{30}(x + 2)^6 + C$", "$\\frac{1}{4}x(x + 2)^5 - \\frac{1}{20}(x + 2)^6 + C$", "$\\frac{1}{5}x(x + 2)^5 - \\frac{1}{30}(x + 2)^6 + C$", "$\\frac{1}{5}x(x + 2)^5 - \\frac{1}{6}(x + 2)^6 + C$"],
+          answer: 2,
+          solution: "$u = x \\implies du = dx$; $dv = (x + 2)^4\\,dx \\implies v = \\frac{1}{5}(x + 2)^5$. Hasil: $\\frac{1}{5}x(x + 2)^5 - \\frac{1}{30}(x + 2)^6 + C$ (Opsi C)."
+        },
+        {
+          question: "Hasil dari $\\int 2x(x - 1)^3 \\, dx$ adalah...",
+          options: ["$\\frac{1}{2}x(x - 1)^4 + \\frac{1}{10}(x - 1)^5 + C$", "$\\frac{1}{4}x(x - 1)^4 - \\frac{1}{20}(x - 1)^5 + C$", "$2x(x - 1)^4 - \\frac{2}{5}(x - 1)^5 + C$", "$\\frac{1}{2}x(x - 1)^4 - \\frac{1}{10}(x - 1)^5 + C$"],
+          answer: 3,
+          solution: "$u = 2x \\implies du = 2\\,dx$; $dv = (x - 1)^3\\,dx \\implies v = \\frac{1}{4}(x - 1)^4$. Hasil: $\\frac{1}{2}x(x - 1)^4 - \\frac{1}{10}(x - 1)^5 + C$ (Opsi D)."
+        },
+        {
+          question: "Tentukan hasil dari $\\int x(2x + 1)^3 \\, dx$!",
+          options: ["$\\frac{1}{8}x(2x + 1)^4 - \\frac{1}{80}(2x + 1)^5 + C$", "$\\frac{1}{8}x(2x + 1)^4 + \\frac{1}{80}(2x + 1)^5 + C$", "$\\frac{1}{4}x(2x + 1)^4 - \\frac{1}{40}(2x + 1)^5 + C$", "$\\frac{1}{8}x(2x + 1)^4 - \\frac{1}{40}(2x + 1)^5 + C$"],
+          answer: 0,
+          solution: "$u = x \\implies du = dx$; $dv = (2x + 1)^3\\,dx \\implies v = \\frac{1}{8}(2x + 1)^4$. Hasil: $\\frac{1}{8}x(2x + 1)^4 - \\frac{1}{80}(2x + 1)^5 + C$ (Opsi A)."
+        },
+        {
+          question: "Hasil dari $\\int x \\cos x \\, dx$ adalah...",
+          options: ["$x\\sin x - \\cos x + C$", "$x\\sin x + \\cos x + C$", "$-x\\sin x + \\cos x + C$", "$x\\cos x + \\sin x + C$"],
+          answer: 1,
+          solution: "$u = x \\implies du = dx$; $dv = \\cos x\\,dx \\implies v = \\sin x$. Hasil: $x\\sin x - \\int \\sin x\\,dx = x\\sin x + \\cos x + C$ (Opsi B)."
+        },
+        {
+          question: "Tentukan hasil dari $\\int 4x \\sin 2x \\, dx$!",
+          options: ["$-2x\\cos 2x - \\sin 2x + C$", "$2x\\cos 2x + \\sin 2x + C$", "$-2x\\cos 2x + \\sin 2x + C$", "$-4x\\cos 2x + 2\\sin 2x + C$"],
+          answer: 2,
+          solution: "$u = 4x \\implies du = 4\\,dx$; $dv = \\sin 2x\\,dx \\implies v = -\\frac{1}{2}\\cos 2x$. Hasil: $-2x\\cos 2x + \\sin 2x + C$ (Opsi C)."
+        },
+        {
+          question: "Hasil dari $\\int (3x - 2) \\cos x \\, dx$ adalah...",
+          options: ["$(3x - 2)\\sin x - 3\\cos x + C$", "$(3x - 2)\\cos x + 3\\sin x + C$", "$-(3x - 2)\\sin x + 3\\cos x + C$", "$(3x - 2)\\sin x + 3\\cos x + C$"],
+          answer: 3,
+          solution: "$u = 3x - 2 \\implies du = 3\\,dx$; $dv = \\cos x\\,dx \\implies v = \\sin x$. Hasil: $(3x - 2)\\sin x + 3\\cos x + C$ (Opsi D)."
+        },
+        {
+          question: "Tentukan hasil dari $\\int x e^x \\, dx$!",
+          options: ["$e^x(x - 1) + C$", "$x e^x + e^x + C$", "$e^x(x + 1) + C$", "$x e^x - x + C$"],
+          answer: 0,
+          solution: "$u = x \\implies du = dx$; $dv = e^x\\,dx \\implies v = e^x$. Hasil: $x e^x - e^x + C = e^x(x - 1) + C$ (Opsi A)."
+        },
+        {
+          question: "Hasil dari $\\int 4x e^{2x} \\, dx$ adalah...",
+          options: ["$2x e^{2x} + e^{2x} + C$", "$e^{2x}(2x - 1) + C$", "$4x e^{2x} - 2e^{2x} + C$", "$2x e^{2x} - 2e^{2x} + C$"],
+          answer: 1,
+          solution: "$u = 4x \\implies du = 4\\,dx$; $dv = e^{2x}\\,dx \\implies v = \\frac{1}{2}e^{2x}$. Hasil: $2x e^{2x} - e^{2x} + C = e^{2x}(2x - 1) + C$ (Opsi B)."
+        },
+        {
+          question: "Tentukan hasil dari $\\int \\ln x \\, dx$ (untuk $x > 0$)!",
+          options: ["$x\\ln x + x + C$", "$\\frac{1}{x} + C$", "$x\\ln x - x + C$", "$\\ln x - x + C$"],
+          answer: 2,
+          solution: "Pilih $u = \\ln x \\implies du = \\frac{1}{x}\\,dx$, dan $dv = dx \\implies v = x$. Hasil: $x\\ln x - x + C$ (Opsi C)."
+        },
+        {
+          question: "Hasil dari $\\int 2x \\ln x \\, dx$ (untuk $x > 0$) adalah...",
+          options: ["$x^2 \\ln x + \\frac{1}{2}x^2 + C$", "$x^2 \\ln x - x^2 + C$", "$2x^2 \\ln x - x^2 + C$", "$x^2 \\ln x - \\frac{1}{2}x^2 + C$"],
+          answer: 3,
+          solution: "Pilih $u = \\ln x \\implies du = \\frac{1}{x}\\,dx$, dan $dv = 2x\\,dx \\implies v = x^2$. Hasil: $x^2\\ln x - \\frac{1}{2}x^2 + C$ (Opsi D)."
+        },
+        {
+          question: "Tentukan hasil dari $\\int x^2 \\cos x \\, dx$ (gunakan Metode Tanzalin)!",
+          options: ["$x^2\\sin x + 2x\\cos x - 2\\sin x + C$", "$x^2\\sin x - 2x\\cos x - 2\\sin x + C$", "$x^2\\sin x + 2x\\cos x + 2\\sin x + C$", "$-x^2\\sin x + 2x\\cos x + 2\\sin x + C$"],
+          answer: 0,
+          solution: "Metode Tanzalin: Turunan $x^2 \\to 2x \\to 2 \\to 0$; Integral $\\cos x \\to \\sin x \\to -\\cos x \\to -\\sin x$. Diagonal $(+, -, +)$ menghasilkan $x^2\\sin x + 2x\\cos x - 2\\sin x + C$ (Opsi A)."
+        },
+        {
+          question: "Hasil dari $\\int x^2 e^x \\, dx$ adalah...",
+          options: ["$e^x(x^2 + 2x + 2) + C$", "$e^x(x^2 - 2x + 2) + C$", "$e^x(x^2 - 2x - 2) + C$", "$e^x(x^2 - 2x + 1) + C$"],
+          answer: 1,
+          solution: "Metode Tanzalin menghasilkan $x^2 e^x - 2x e^x + 2 e^x + C = e^x(x^2 - 2x + 2) + C$ (Opsi B)."
+        },
+        {
+          question: "Tentukan hasil dari $\\int x\\sqrt{x - 3} \\, dx$ menggunakan integral parsial!",
+          options: ["$\\frac{2}{3}x(x - 3)^{\\frac{3}{2}} + \\frac{4}{15}(x - 3)^{\\frac{5}{2}} + C$", "$\\frac{2}{3}x(x - 3)^{\\frac{3}{2}} - \\frac{2}{5}(x - 3)^{\\frac{5}{2}} + C$", "$\\frac{2}{3}x(x - 3)^{\\frac{3}{2}} - \\frac{4}{15}(x - 3)^{\\frac{5}{2}} + C$", "$\\frac{3}{2}x(x - 3)^{\\frac{3}{2}} - \\frac{4}{15}(x - 3)^{\\frac{5}{2}} + C$"],
+          answer: 2,
+          solution: "$u = x \\implies du = dx$; $dv = (x - 3)^{\\frac{1}{2}}\\,dx \\implies v = \\frac{2}{3}(x - 3)^{\\frac{3}{2}}$. Hasil: $\\frac{2}{3}x(x - 3)^{\\frac{3}{2}} - \\frac{4}{15}(x - 3)^{\\frac{5}{2}} + C$ (Opsi C)."
+        },
+        {
+          question: "Hitunglah nilai integral tentu $\\int_{0}^{\\frac{\\pi}{2}} x \\cos x \\, dx$!",
+          options: ["$\\frac{\\pi}{2} + 1$", "$1 - \\frac{\\pi}{2}$", "$\\frac{\\pi}{2}$", "$\\frac{\\pi}{2} - 1$"],
+          answer: 3,
+          solution: "$\\Big[x\\sin x + \\cos x\\Big]_{0}^{\\frac{\\pi}{2}} = \\left(\\frac{\\pi}{2}(1) + 0\\right) - (0 + 1) = \\frac{\\pi}{2} - 1$ (Opsi D)."
+        },
+        {
+          question: "Hitunglah nilai dari $\\int_{0}^{1} x e^x \\, dx$!",
+          options: ["$1$", "$e$", "$e - 1$", "$e + 1$"],
+          answer: 0,
+          solution: "$\\Big[x e^x - e^x\\Big]_{0}^{1} = (e - e) - (0 - 1) = 1$ (Opsi A)."
+        },
+        {
+          question: "Tentukan hasil dari $\\int (2x + 3) e^{-x} \\, dx$!",
+          options: ["$-(2x + 3)e^{-x} + 2e^{-x} + C$", "$-(2x + 5)e^{-x} + C$", "$(2x + 5)e^{-x} + C$", "$-(2x + 1)e^{-x} + C$"],
+          answer: 1,
+          solution: "$u = 2x + 3 \\implies du = 2\\,dx$; $dv = e^{-x}\\,dx \\implies v = -e^{-x}$. Hasil: $-(2x + 3)e^{-x} - 2e^{-x} + C = -(2x + 5)e^{-x} + C$ (Opsi B)."
+        },
+        {
+          question: "Hasil dari $\\int x \\sec^2 x \\, dx$ adalah...",
+          options: ["$x\\tan x - \\ln|\\cos x| + C$", "$x\\tan x + \\ln|\\sin x| + C$", "$x\\tan x + \\ln|\\cos x| + C$", "$x\\sec x - \\tan x + C$"],
+          answer: 2,
+          solution: "$u = x \\implies du = dx$; $dv = \\sec^2 x\\,dx \\implies v = \\tan x$. Hasil: $x\\tan x - \\int \\tan x\\,dx = x\\tan x + \\ln|\\cos x| + C$ (Opsi C)."
+        },
+        {
+          question: "Hitunglah nilai dari $\\int_{1}^{e} \\ln x \\, dx$!",
+          options: ["$e$", "$e - 1$", "$0$", "$1$"],
+          answer: 3,
+          solution: "$\\Big[x\\ln x - x\\Big]_{1}^{e} = (e - e) - (0 - 1) = 1$ (Opsi D)."
+        },
+        {
+          question: "Tentukan hasil dari $\\int (x^2 + 1) \\sin x \\, dx$!",
+          options: ["$-(x^2 + 1)\\cos x + 2x\\sin x + 2\\cos x + C$", "$-(x^2 + 1)\\cos x + 2x\\sin x - 2\\cos x + C$", "$(x^2 + 1)\\cos x - 2x\\sin x - 2\\cos x + C$", "$-(x^2 - 1)\\cos x + 2x\\sin x + C$"],
+          answer: 0,
+          solution: "Metode Tanzalin: Turunan $x^2 + 1 \\to 2x \\to 2 \\to 0$; Integral $\\sin x \\to -\\cos x \\to -\\sin x \\to \\cos x$. Hasil: $-(x^2 + 1)\\cos x + 2x\\sin x + 2\\cos x + C$ (Opsi A)."
+        },
+        {
+          question: "Hitunglah nilai dari $\\int_{0}^{2} x(x + 1)^3 \\, dx$!",
+          options: ["$\\frac{27}{4}$", "$\\frac{567}{20}$", "$\\frac{81}{10}$", "$\\frac{243}{20}$"],
+          answer: 1,
+          solution: "$\\Big[\\frac{1}{4}x(x + 1)^4 - \\frac{1}{20}(x + 1)^5\\Big]_{0}^{2} = \\frac{1}{4}(2)(81) - \\frac{1}{20}(243) - 0 = \\frac{810 - 243}{20} = \\frac{567}{20}$ (Opsi B)."
+        }
+      ],
+
+      // =========================================================================
+      // KATEGORI 4: INTEGRAL TRIGONOMETRI (20 SOAL)
+      // =========================================================================
+      4: [
+        {
+          question: "Tentukan hasil dari $\\int (3\\sin x + 4\\cos x) \\, dx$!",
+          options: ["$3\\cos x - 4\\sin x + C$", "$-3\\cos x - 4\\sin x + C$", "$-3\\cos x + 4\\sin x + C$", "$3\\cos x + 4\\sin x + C$"],
+          answer: 2,
+          solution: "$\\int 3\\sin x\\,dx + \\int 4\\cos x\\,dx = -3\\cos x + 4\\sin x + C$ (Opsi C)."
+        },
+        {
+          question: "Hasil dari $\\int (6\\sin 3x - 8\\cos 4x) \\, dx$ adalah...",
+          options: ["$2\\cos 3x - 2\\sin 4x + C$", "$-2\\cos 3x + 2\\sin 4x + C$", "$-18\\cos 3x - 32\\sin 4x + C$", "$-2\\cos 3x - 2\\sin 4x + C$"],
+          answer: 3,
+          solution: "$6\\left(-\\frac{1}{3}\\cos 3x\\right) - 8\\left(\\frac{1}{4}\\sin 4x\\right) + C = -2\\cos 3x - 2\\sin 4x + C$ (Opsi D)."
+        },
+        {
+          question: "Tentukan hasil dari $\\int \\cos(2x - \\pi) \\, dx$!",
+          options: ["$\\frac{1}{2}\\sin(2x - \\pi) + C$", "$-\\frac{1}{2}\\sin(2x - \\pi) + C$", "$2\\sin(2x - \\pi) + C$", "$-2\\sin(2x - \\pi) + C$"],
+          answer: 0,
+          solution: "$\\int \\cos(ax + b)\\,dx = \\frac{1}{a}\\sin(ax + b) + C \\implies \\frac{1}{2}\\sin(2x - \\pi) + C$ (Opsi A)."
+        },
+        {
+          question: "Hasil dari $\\int 6\\sec^2 3x \\, dx$ adalah...",
+          options: ["$6\\tan 3x + C$", "$2\\tan 3x + C$", "$3\\tan 3x + C$", "$18\\tan 3x + C$"],
+          answer: 1,
+          solution: "$\\int 6\\sec^2 3x\\,dx = 6 \\cdot \\frac{1}{3}\\tan 3x + C = 2\\tan 3x + C$ (Opsi B)."
+        },
+        {
+          question: "Tentukan hasil dari $\\int 8\\sin^3 x \\cos x \\, dx$!",
+          options: ["$2\\cos^4 x + C$", "$-2\\sin^4 x + C$", "$2\\sin^4 x + C$", "$8\\sin^4 x + C$"],
+          answer: 2,
+          solution: "Misal $u = \\sin x \\implies du = \\cos x\\,dx$. Maka $\\int 8u^3\\,du = 2\\sin^4 x + C$ (Opsi C)."
+        },
+        {
+          question: "Hasil dari $\\int 10\\cos^4 x \\sin x \\, dx$ adalah...",
+          options: ["$2\\cos^5 x + C$", "$-10\\cos^5 x + C$", "$2\\sin^5 x + C$", "$-2\\cos^5 x + C$"],
+          answer: 3,
+          solution: "Misal $u = \\cos x \\implies du = -\\sin x\\,dx$. Maka $\\int -10u^4\\,du = -2\\cos^5 x + C$ (Opsi D)."
+        },
+        {
+          question: "Tentukan hasil dari $\\int 6\\sin^2 x \\, dx$!",
+          options: ["$3x - \\frac{3}{2}\\sin 2x + C$", "$3x + \\frac{3}{2}\\sin 2x + C$", "$3x - 3\\sin 2x + C$", "$2\\sin^3 x + C$"],
+          answer: 0,
+          solution: "Gunakan identitas $\\sin^2 x = \\frac{1 - \\cos 2x}{2}$: $\\int (3 - 3\\cos 2x)\\,dx = 3x - \\frac{3}{2}\\sin 2x + C$ (Opsi A)."
+        },
+        {
+          question: "Hasil dari $\\int 4\\cos^2 2x \\, dx$ adalah...",
+          options: ["$2x + \\sin 4x + C$", "$2x + \\frac{1}{2}\\sin 4x + C$", "$2x - \\frac{1}{2}\\sin 4x + C$", "$2x + 2\\sin 4x + C$"],
+          answer: 1,
+          solution: "Gunakan identitas $\\cos^2 2x = \\frac{1 + \\cos 4x}{2}$: $\\int (2 + 2\\cos 4x)\\,dx = 2x + \\frac{1}{2}\\sin 4x + C$ (Opsi B)."
+        },
+        {
+          question: "Tentukan hasil dari $\\int 2\\sin 3x \\cos x \\, dx$!",
+          options: ["$\\frac{1}{4}\\cos 4x + \\frac{1}{2}\\cos 2x + C$", "$-\\frac{1}{4}\\cos 4x + \\frac{1}{2}\\cos 2x + C$", "$-\\frac{1}{4}\\cos 4x - \\frac{1}{2}\\cos 2x + C$", "$-\\cos 4x - \\cos 2x + C$"],
+          answer: 2,
+          solution: "$2\\sin 3x\\cos x = \\sin 4x + \\sin 2x$. Integralkan: $-\\frac{1}{4}\\cos 4x - \\frac{1}{2}\\cos 2x + C$ (Opsi C)."
+        },
+        {
+          question: "Hasil dari $\\int 2\\cos 4x \\cos 2x \\, dx$ adalah...",
+          options: ["$\\frac{1}{6}\\sin 6x - \\frac{1}{2}\\sin 2x + C$", "$-\\frac{1}{6}\\sin 6x - \\frac{1}{2}\\sin 2x + C$", "$\\sin 6x + \\sin 2x + C$", "$\\frac{1}{6}\\sin 6x + \\frac{1}{2}\\sin 2x + C$"],
+          answer: 3,
+          solution: "$2\\cos 4x\\cos 2x = \\cos 6x + \\cos 2x$. Integralkan: $\\frac{1}{6}\\sin 6x + \\frac{1}{2}\\sin 2x + C$ (Opsi D)."
+        },
+        {
+          question: "Tentukan hasil dari $\\int 2\\sin 5x \\sin 3x \\, dx$!",
+          options: ["$\\frac{1}{2}\\sin 2x - \\frac{1}{8}\\sin 8x + C$", "$\\frac{1}{2}\\sin 2x + \\frac{1}{8}\\sin 8x + C$", "$-\\frac{1}{2}\\sin 2x + \\frac{1}{8}\\sin 8x + C$", "$\\frac{1}{2}\\cos 2x - \\frac{1}{8}\\cos 8x + C$"],
+          answer: 0,
+          solution: "$2\\sin 5x\\sin 3x = \\cos 2x - \\cos 8x$. Integralkan: $\\frac{1}{2}\\sin 2x - \\frac{1}{8}\\sin 8x + C$ (Opsi A)."
+        },
+        {
+          question: "Hasil dari $\\int \\sin^3 x \\, dx$ adalah...",
+          options: ["$-\\cos x - \\frac{1}{3}\\cos^3 x + C$", "$-\\cos x + \\frac{1}{3}\\cos^3 x + C$", "$\\cos x - \\frac{1}{3}\\cos^3 x + C$", "$-\\sin x + \\frac{1}{3}\\sin^3 x + C$"],
+          answer: 1,
+          solution: "Pisahkan $\\sin^3 x = (1 - \\cos^2 x)\\sin x$, misal $u = \\cos x$: $\\int -(1 - u^2)\\,du = -\\cos x + \\frac{1}{3}\\cos^3 x + C$ (Opsi B)."
+        },
+        {
+          question: "Tentukan hasil dari $\\int \\tan^2 x \\, dx$!",
+          options: ["$\\tan x + x + C$", "$\\sec^2 x - x + C$", "$\\tan x - x + C$", "$\\frac{1}{3}\\tan^3 x + C$"],
+          answer: 2,
+          solution: "Gunakan identitas $\\tan^2 x = \\sec^2 x - 1$. Integralkan: $\\tan x - x + C$ (Opsi C)."
+        },
+        {
+          question: "Hasil dari $\\int \\frac{\\cos x}{1 + \\sin x} \\, dx$ adalah...",
+          options: ["$-\\ln|1 + \\sin x| + C$", "$\\frac{1}{(1 + \\sin x)^2} + C$", "$\\ln|\\cos x| + C$", "$\\ln|1 + \\sin x| + C$"],
+          answer: 3,
+          solution: "Misal $u = 1 + \\sin x \\implies du = \\cos x\\,dx$. Hasilnya $\\ln|1 + \\sin x| + C$ (Opsi D)."
+        },
+        {
+          question: "Hitunglah nilai integral tentu $\\int_{0}^{\\frac{\\pi}{2}} (2\\sin x + \\cos x) \\, dx$!",
+          options: ["$3$", "$1$", "$2$", "$4$"],
+          answer: 0,
+          solution: "$\\Big[-2\\cos x + \\sin x\\Big]_{0}^{\\frac{\\pi}{2}} = (0 + 1) - (-2 + 0) = 3$ (Opsi A)."
+        },
+        {
+          question: "Hitunglah nilai dari $\\int_{0}^{\\frac{\\pi}{4}} \\sec^2 x \\, dx$!",
+          options: ["$0$", "$1$", "$\\frac{1}{2}$", "$\\sqrt{2}$"],
+          answer: 1,
+          solution: "$\\Big[\\tan x\\Big]_{0}^{\\frac{\\pi}{4}} = 1 - 0 = 1$ (Opsi B)."
+        },
+        {
+          question: "Hitunglah nilai dari $\\int_{0}^{\\frac{\\pi}{6}} 6\\sin 3x \\, dx$!",
+          options: ["$0$", "$4$", "$2$", "$-2$"],
+          answer: 2,
+          solution: "$\\Big[-2\\cos 3x\\Big]_{0}^{\\frac{\\pi}{6}} = -2\\cos\\left(\\frac{\\pi}{2}\\right) - (-2\\cos 0) = 0 + 2 = 2$ (Opsi C)."
+        },
+        {
+          question: "Tentukan hasil dari $\\int 3\\tan^2 x \\sec^2 x \\, dx$!",
+          options: ["$3\\tan^3 x + C$", "$\\sec^3 x + C$", "$\\frac{1}{3}\\tan^3 x + C$", "$\\tan^3 x + C$"],
+          answer: 3,
+          solution: "Misal $u = \\tan x \\implies du = \\sec^2 x\\,dx$. $\\int 3u^2\\,du = \\tan^3 x + C$ (Opsi D)."
+        },
+        {
+          question: "Hasil dari $\\int \\frac{\\sin 2x}{\\sqrt{1 + \\sin^2 x}} \\, dx$ adalah...",
+          options: ["$2\\sqrt{1 + \\sin^2 x} + C$", "$\\sqrt{1 + \\sin^2 x} + C$", "$\\frac{1}{2}\\sqrt{1 + \\sin^2 x} + C$", "$-2\\sqrt{1 + \\sin^2 x} + C$"],
+          answer: 0,
+          solution: "Misal $u = 1 + \\sin^2 x \\implies du = \\sin 2x\\,dx$. $\\int u^{-\\frac{1}{2}}\\,du = 2\\sqrt{1 + \\sin^2 x} + C$ (Opsi A)."
+        },
+        {
+          question: "Hitunglah nilai dari $\\int_{0}^{\\pi} \\sin^2 x \\, dx$!",
+          options: ["$\\pi$", "$\\frac{\\pi}{2}$", "$\\frac{\\pi}{4}$", "$0$"],
+          answer: 1,
+          solution: "$\\int_{0}^{\\pi} \\frac{1 - \\cos 2x}{2}\\,dx = \\Big[\\frac{1}{2}x - \\frac{1}{4}\\sin 2x\\Big]_{0}^{\\pi} = \\frac{\\pi}{2}$ (Opsi B)."
+        }
+      ]
+    };
+
+    const STORAGE_KEY = 'integral_100_quiz_state_v1';
+    const optionLabels = ['A', 'B', 'C', 'D'];
+
+    let state = {
+      currentCat: 0,
+      currentIndex: 0,
+      answers: {},  // key: "cat_idx", value: optionIndex
+      revealed: {}  // key: "cat_idx", value: boolean (intip penyelesaian)
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            if (typeof parsed.currentCat === 'number' && parsed.currentCat >= 0 && parsed.currentCat < 5) {
+              state.currentCat = parsed.currentCat;
+            }
+            if (typeof parsed.currentIndex === 'number' && parsed.currentIndex >= 0 && parsed.currentIndex < 20) {
+              state.currentIndex = parsed.currentIndex;
+            }
+            if (parsed.answers && typeof parsed.answers === 'object') state.answers = parsed.answers;
+            if (parsed.revealed && typeof parsed.revealed === 'object') state.revealed = parsed.revealed;
+          }
+        }
+      } catch (e) {
+        // Fallback jika localStorage diblokir
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const badge = document.getElementById('local-save-badge');
+        if (badge) {
+          badge.classList.add('ring-2', 'ring-emerald-400');
+          setTimeout(() => badge.classList.remove('ring-2', 'ring-emerald-400'), 300);
+        }
+      } catch (e) {
+        // Abaikan error storage
+      }
+    }
+
+    function renderLatex(el) {
+      if (typeof renderMathInElement === 'function' && el) {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function getGlobalStats() {
+      let totalCorrect = 0;
+      let totalWrong = 0;
+      const perCat = [];
+
+      for (let c = 0; c < 5; c++) {
+        let catCorrect = 0;
+        let catAnswered = 0;
+        const list = questionBank[c];
+        list.forEach((q, idx) => {
+          const key = `${c}_${idx}`;
+          if (Object.prototype.hasOwnProperty.call(state.answers, key)) {
+            catAnswered++;
+            if (state.answers[key] === q.answer) {
+              catCorrect++;
+              totalCorrect++;
+            } else {
+              totalWrong++;
+            }
+          }
+        });
+        perCat.push({
+          name: categories[c].name,
+          answered: catAnswered,
+          correct: catCorrect,
+          total: list.length
+        });
+      }
+
+      return {
+        totalCorrect,
+        totalWrong,
+        totalAnswered: totalCorrect + totalWrong,
+        perCat
+      };
+    }
+
+    function selectCategory(catId) {
+      state.currentCat = catId;
+      state.currentIndex = 0;
+      saveState();
+      renderAll();
+    }
+
+    function renderCategoryTabs() {
+      for (let c = 0; c < 5; c++) {
+        const btn = document.getElementById(`cat-btn-${c}`);
+        if (c === state.currentCat) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      }
+    }
+
+    function renderHeaderStats() {
+      const stats = getGlobalStats();
+      document.getElementById('header-score-text').textContent = `${stats.totalCorrect} / 100 Benar`;
+      document.getElementById('header-progress-bar').style.width = `${stats.totalAnswered}%`;
+
+      const catStat = stats.perCat[state.currentCat];
+      document.getElementById('nav-cat-sub').textContent = `Kategori: ${categories[state.currentCat].short}`;
+      document.getElementById('nav-cat-count').textContent = `${catStat.answered} / 20`;
+    }
+
+    function renderNavGrid() {
+      const grid = document.getElementById('nav-numbers-grid');
+      grid.innerHTML = '';
+      const list = questionBank[state.currentCat];
+
+      list.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const key = `${state.currentCat}_${idx}`;
+        const hasAns = Object.prototype.hasOwnProperty.call(state.answers, key);
+        const isCorrect = hasAns && state.answers[key] === q.answer;
+        const isCurrent = idx === state.currentIndex;
+
+        let cls = 'h-10 rounded-xl text-xs sm:text-sm font-bold border flex items-center justify-center transition ';
+        if (hasAns) {
+          cls += isCorrect
+            ? 'bg-emerald-500 text-white border-emerald-600 hover:bg-emerald-600 '
+            : 'bg-rose-500 text-white border-rose-600 hover:bg-rose-600 ';
+        } else {
+          cls += 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100 ';
+        }
+
+        if (isCurrent) {
+          cls += 'ring-2 ring-indigo-600 ring-offset-2 ';
+        }
+
+        btn.className = cls;
+        btn.textContent = idx + 1;
+        btn.onclick = () => {
+          state.currentIndex = idx;
+          saveState();
+          renderAll();
+        };
+
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderCurrentQuestion() {
+      const cat = categories[state.currentCat];
+      const q = questionBank[state.currentCat][state.currentIndex];
+      const key = `${state.currentCat}_${state.currentIndex}`;
+      const hasAns = Object.prototype.hasOwnProperty.call(state.answers, key);
+      const chosenIdx = state.answers[key];
+      const isRevealed = !!state.revealed[key];
+
+      document.getElementById('q-number-badge').textContent = `Soal ${state.currentIndex + 1} dari 20`;
+      document.getElementById('q-cat-badge').textContent = `${state.currentCat + 1}. ${cat.name}`;
+
+      const statusEl = document.getElementById('q-status-text');
+      const peekBtn = document.getElementById('btn-peek-solution');
+
+      if (hasAns) {
+        peekBtn.classList.add('hidden');
+        if (chosenIdx === q.answer) {
+          statusEl.textContent = 'Status: Benar';
+          statusEl.className = 'text-xs font-bold text-emerald-700';
+        } else {
+          statusEl.textContent = 'Status: Salah';
+          statusEl.className = 'text-xs font-bold text-rose-700';
+        }
+      } else {
+        peekBtn.classList.remove('hidden');
+        peekBtn.textContent = isRevealed ? 'Sembunyikan Penyelesaian' : 'Lihat Penyelesaian';
+        statusEl.textContent = 'Belum dijawab';
+        statusEl.className = 'text-xs font-semibold text-slate-400';
+      }
+
+      const qTextEl = document.getElementById('q-text');
+      qTextEl.textContent = q.question;
+
+      const optionsEl = document.getElementById('q-options');
+      optionsEl.innerHTML = '';
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+
+        let btnCls = 'w-full p-3.5 sm:p-4 rounded-xl border-2 text-left flex items-center justify-between gap-3 transition ';
+        let badgeCls = 'w-8 h-8 rounded-lg flex items-center justify-center text-xs sm:text-sm font-extrabold shrink-0 ';
+        let rightBadge = '';
+
+        if (!hasAns) {
+          btnCls += 'border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-900 cursor-pointer';
+          badgeCls += 'bg-slate-100 text-slate-700';
+        } else {
+          btn.disabled = true;
+          if (idx === q.answer) {
+            btnCls += 'border-emerald-500 bg-emerald-50 text-emerald-950';
+            badgeCls += 'bg-emerald-600 text-white';
+            rightBadge = '<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-200/80 text-emerald-900 shrink-0">Kunci</span>';
+          } else if (idx === chosenIdx) {
+            btnCls += 'border-rose-500 bg-rose-50 text-rose-950';
+            badgeCls += 'bg-rose-600 text-white';
+            rightBadge = '<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-200/80 text-rose-900 shrink-0">Pilihanmu</span>';
+          } else {
+            btnCls += 'border-slate-200 bg-slate-50 text-slate-400 opacity-75';
+            badgeCls += 'bg-slate-200 text-slate-500';
+          }
+        }
+
+        btn.className = btnCls;
+        btn.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="${badgeCls}">${optionLabels[idx]}</span>
+            <span class="text-xs sm:text-sm font-semibold leading-relaxed">${optText}</span>
+          </div>
+          ${rightBadge}
+        `;
+
+        if (!hasAns) {
+          btn.onclick = () => submitAnswer(idx);
+        }
+
+        optionsEl.appendChild(btn);
+      });
+
+      // Kotak Penyelesaian Lengkap
+      const solBox = document.getElementById('q-solution-box');
+      const solTitle = document.getElementById('q-sol-title');
+      const solBadge = document.getElementById('q-sol-badge');
+      const solBody = document.getElementById('q-sol-body');
+
+      if (hasAns || isRevealed) {
+        solBox.classList.remove('hidden');
+        if (hasAns) {
+          const isCorrect = chosenIdx === q.answer;
+          if (isCorrect) {
+            solBox.className = 'rounded-2xl border border-emerald-200 bg-emerald-50/80 text-emerald-950 p-4 sm:p-5 space-y-2';
+            solTitle.textContent = 'Jawaban Benar! Langkah Penyelesaian:';
+            solTitle.className = 'text-sm sm:text-base font-extrabold text-emerald-800';
+            solBadge.textContent = `Jawaban: ${optionLabels[q.answer]}`;
+            solBadge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-200 text-emerald-900';
+          } else {
+            solBox.className = 'rounded-2xl border border-rose-200 bg-rose-50/80 text-rose-950 p-4 sm:p-5 space-y-2';
+            solTitle.textContent = `Jawaban Kurang Tepat (Kunci: ${optionLabels[q.answer]})`;
+            solTitle.className = 'text-sm sm:text-base font-extrabold text-rose-800';
+            solBadge.textContent = `Pilihanmu: ${optionLabels[chosenIdx]}`;
+            solBadge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-200 text-rose-900';
+          }
+        } else {
+          solBox.className = 'rounded-2xl border border-indigo-200 bg-indigo-50/70 text-indigo-950 p-4 sm:p-5 space-y-2';
+          solTitle.textContent = 'Langkah Penyelesaian:';
+          solTitle.className = 'text-sm sm:text-base font-extrabold text-indigo-900';
+          solBadge.textContent = `Kunci: ${optionLabels[q.answer]}`;
+          solBadge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-200 text-indigo-900';
+        }
+        solBody.textContent = q.solution;
+      } else {
+        solBox.classList.add('hidden');
+      }
+
+      document.getElementById('btn-prev').disabled = state.currentIndex === 0;
+      document.getElementById('btn-next').disabled = state.currentIndex === 19;
+
+      renderLatex(document.querySelector('main'));
+    }
+
+    function submitAnswer(optIdx) {
+      const key = `${state.currentCat}_${state.currentIndex}`;
+      if (Object.prototype.hasOwnProperty.call(state.answers, key)) return;
+      state.answers[key] = optIdx;
+      saveState();
+      renderAll();
+    }
+
+    function toggleSolutionNow() {
+      const key = `${state.currentCat}_${state.currentIndex}`;
+      state.revealed[key] = !state.revealed[key];
+      saveState();
+      renderAll();
+    }
+
+    function goPrev() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        saveState();
+        renderAll();
+      }
+    }
+
+    function goNext() {
+      if (state.currentIndex < 19) {
+        state.currentIndex++;
+        saveState();
+        renderAll();
+      }
+    }
+
+    function openSummaryModal() {
+      const stats = getGlobalStats();
+      document.getElementById('sum-total-correct').textContent = stats.totalCorrect;
+      document.getElementById('sum-total-wrong').textContent = stats.totalWrong;
+      const acc = stats.totalAnswered > 0 ? Math.round((stats.totalCorrect / stats.totalAnswered) * 100) : 0;
+      document.getElementById('sum-total-score').textContent = `${acc}%`;
+
+      const tbody = document.getElementById('summary-table-body');
+      tbody.innerHTML = '';
+
+      stats.perCat.forEach((item, idx) => {
+        const score = Math.round((item.correct / item.total) * 100);
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50';
+        tr.innerHTML = `
+          <td class="p-3 font-semibold text-slate-900">${idx + 1}. ${item.name}</td>
+          <td class="p-3 text-center text-slate-600">${item.answered} / ${item.total}</td>
+          <td class="p-3 text-center font-bold text-emerald-700">${item.correct}</td>
+          <td class="p-3 text-center font-extrabold text-indigo-700">${score}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const modal = document.getElementById('summary-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSummaryModal() {
+      const modal = document.getElementById('summary-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmReset() {
+      state = {
+        currentCat: 0,
+        currentIndex: 0,
+        answers: {},
+        revealed: {}
+      };
+      saveState();
+      closeResetModal();
+      renderAll();
+    }
+
+    function renderAll() {
+      renderCategoryTabs();
+      renderHeaderStats();
+      renderNavGrid();
+      renderCurrentQuestion();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
